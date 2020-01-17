@@ -5,10 +5,10 @@
    - Push snapshot package to nexus repository
 2. Release Candidate build in `release-X.Y.Z` branch
    - maven pom version includes `X.Y.Z.RCx` suffix
-   - Release `X.Y.Z.RCx` to nexus snapshot repository
-3. Release build with vX.Y.Z tag: 
+   - tagging `vX.Y.Z.RCx` triggers build to publish `X.Y.Z.RCx` to nexus snapshot repository
+3. Release build in `release-X.Y.Z` branch
    - maven pom version MUST NOT have any suffix
-   - Release `X.Y.Z` to nexus central repository
+   - tagging `vX.Y.Z` triggers build to publish `X.Y.Z` to nexus central repository
 
 ## Release steps
 
