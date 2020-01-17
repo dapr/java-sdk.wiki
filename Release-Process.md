@@ -30,8 +30,8 @@ git push origin --tags
 ```
 
 3. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
-4. Test RC builds and fix all regression
-5. Repeat from step 2 to step 4 until all regression is fixed.
+4. Test RC builds and fix the bugs
+5. Repeat from step 2 to step 4 until all bugs are fixed.
 6. Remove suffix by using mvn command
 ```
 mvn versions:set -DnewVersion=X.Y.Z
