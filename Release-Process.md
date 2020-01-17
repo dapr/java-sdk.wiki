@@ -3,10 +3,10 @@
 1. Latest build in `master` branch
    - maven pom version includes `-SNAPSHOT` suffix
    - Push snapshot package to nexus repository
-2. Release Candidate build in `release-X.Y.Z` branch
+2. Release Candidate build in `release-X.Y` branch
    - maven pom version includes `X.Y.Z.RCx` suffix
    - tagging `vX.Y.Z.RCx` triggers build to publish `X.Y.Z.RCx` to nexus snapshot repository
-3. Release build in `release-X.Y.Z` branch
+3. Release build in `release-X.Y` branch
    - maven pom version MUST NOT have any suffix
    - tagging `vX.Y.Z` triggers build to publish `X.Y.Z` to nexus central repository
 
