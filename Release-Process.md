@@ -1,13 +1,13 @@
-## Release behaviors by GitHub Actions
+## Release by GitHub Actions
 
-1. Push commit to `master` branch
+1. Latest build in `master` branch
    - maven pom version includes `-SNAPSHOT` suffix
    - Push snapshot package to nexus repository
-2. Push commit to `release-X.Y.Z` branch
+2. Release Candidate build in `release-X.Y.Z` branch
    - maven pom version includes `X.Y.Z.RCx` suffix
    - Release `X.Y.Z.RCx` to nexus snapshot repository
-3. Push commit with version tag(vX.Y.Z): 
-   - maven pom version MUST NOT have`-SNAPSHOT` suffix
+3. Release build with vX.Y.Z tag: 
+   - maven pom version MUST NOT have any suffix
    - Release `X.Y.Z` to nexus central repository
 
 ## Release steps
