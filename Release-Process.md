@@ -30,23 +30,24 @@ git push origin --tags
 ```
 
 3. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
-4. Test RC builds and fix all regression and repeat step 2
-5. Remove suffix by using mvn command
+4. Test RC builds and fix all regression
+5. Repeat from step 2 to step 4 until all regression is fixed.
+6. Remove suffix by using mvn command
 ```
 mvn versions:set -DnewVersion=X.Y.Z
 mvn versions:commit
 ```
-6. Push the change to `release-X.Y`
+7. Push the change to `release-X.Y`
 ```
 git commit -m "Release X.Y.Z" -a
 git push origin release-X.Y
 ```
-7. Create version tag and push it
+8. Create version tag and push it
 ```
 git tag vX.Y.Z
 git push origin --tags
 ```
-8. CI will release final build to central repository
+9. CI will release final build to central repository
 
 ## Preparing next release
 
