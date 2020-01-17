@@ -1,12 +1,25 @@
-*Release behaviors:*
-1. Push commit to master branch: POM version includes `-SNAPSHOT` suffix. No release to snapshot nexus repository - User should test their pkg on their local machine
-2. Push commit to release-* branch: POM version includes `-SNAPSHOT` suffix. Release `*-SNAPSHOT` to nexus snapshot repository - which allows us to validate the final change before publishing final build
-3. Push commit with version tag: POM version does not have`-SNAPSHOT` suffix. Release `x.y.z` to nexus central repository
+## Release behaviors by GitHub Actions
 
-*Release steps:*
-1. Create `release-x.y` branch from master and push to origin
-2. CI will build SNAPSHOT pkgs to snapshot repository
-3. Validation + endgame
+1. Push commit to `master` branch
+   - maven pom version includes `-SNAPSHOT` suffix
+   - No release to snapshot nexus repository - User should test their pkg on their local machine
+2. Push commit to `release-*` branch
+   - maven pom version includes `-SNAPSHOT` suffix
+   - Release `*-SNAPSHOT` to nexus snapshot repository allowing us to validate the final change before publishing final build
+3. Push commit with version tag(vX.Y.Z): 
+   - maven pom version MUST NOT have`-SNAPSHOT` suffix
+   - Release `X.Y.Z` to nexus central repository
+
+# Release steps
+
+1. Create `release-X.Y` branch from master and push
+```
+git checkout master
+git checkout -b release-X.Y
+git push origin release-X.Y
+```
+2. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build SNAPSHOT pkgs to [Nexus OSS snapshot repository](https://oss.sonatype.org/)
+3. Test snapshot build
 4. Remove snapshot suffix by using mvn command
 ```
 mvn versions:set -DnewVersion=x.y.z
