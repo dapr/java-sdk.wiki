@@ -23,35 +23,7 @@ git commit -m "Release X.Y.Z.RCx" -a
 git push origin release-X.Y
 ```
 
-2. Tag RC version (vX.Y.Z.RCx)
-```
-git tag vX.Y.Z.RCx
-git push origin --tags
-```
-
-3. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
-4. Test RC builds and fix the bugs
-5. Repeat from step 2 to step 4 until all bugs are fixed.
-6. Remove suffix by using mvn command
-```
-mvn versions:set -DnewVersion=X.Y.Z
-mvn versions:commit
-```
-7. Push the change to `release-X.Y`
-```
-git commit -m "Release X.Y.Z" -a
-git push origin release-X.Y
-```
-8. Create version tag and push it
-```
-git tag vX.Y.Z
-git push origin --tags
-```
-9. CI will release final build to central repository
-
-## Preparing next release
-
-1. Increase pkg version in master branch
+2. Prepare next release: Update version in master branch
 ```
 git checkout master
 git pull
@@ -61,4 +33,31 @@ mvn versions:commit
 git commit -m "Upgrade the version to X.Y.Z-SNAPSHOT" -a
 git push origin next-release
 ```
-2. Create PR from `next-release` branch to `master` branch
+3. Prepare next release: Create PR from `next-release` branch to `master` branch
+
+4. Tag RC version (vX.Y.Z.RCx)
+```
+git push origin release-X.Y
+git tag vX.Y.Z.RCx
+git push origin --tags
+```
+
+5. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
+6. Test RC builds and fix the bugs
+7. Repeat from step 2 to step 4 until all bugs are fixed.
+8. Remove suffix by using mvn command
+```
+mvn versions:set -DnewVersion=X.Y.Z
+mvn versions:commit
+```
+9. Push the change to `release-X.Y`
+```
+git commit -m "Release X.Y.Z" -a
+git push origin release-X.Y
+```
+10. Create version tag and push it
+```
+git tag vX.Y.Z
+git push origin --tags
+```
+11. CI will release final build to central repository
