@@ -33,6 +33,7 @@ mvn versions:commit
 git commit -m "Upgrade the version to X.Y.Z-SNAPSHOT" -a
 git push origin next-release
 ```
+
 3. Prepare next release: Create PR from `next-release` branch to `master` branch
 
 4. Tag RC version (vX.Y.Z.RCx)
@@ -44,7 +45,7 @@ git push origin --tags
 
 5. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
 6. Test RC builds and fix the bugs
-7. Repeat from step 2 to step 4 until all bugs are fixed.
+7. Repeat from step 4 to step 6 until all bugs are fixed.
 8. Remove suffix by using mvn command
 ```
 mvn versions:set -DnewVersion=X.Y.Z
