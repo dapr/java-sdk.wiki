@@ -4,8 +4,8 @@
    - maven pom version includes `-SNAPSHOT` suffix
    - Push snapshot package to nexus repository
 2. Release Candidate build in `release-X.Y` branch
-   - maven pom version includes `X.Y.Z.RCx` suffix
-   - tagging `vX.Y.Z.RCx` triggers build to publish `X.Y.Z.RCx` to nexus snapshot repository
+   - maven pom version includes `X.Y.Z-rc-W` suffix
+   - tagging `vX.Y.Z-rc-W` triggers build to publish `X.Y.Z-rc-W` to nexus snapshot repository
 3. Release build in `release-X.Y` branch
    - maven pom version MUST NOT have any suffix
    - tagging `vX.Y.Z` triggers build to publish `X.Y.Z` to nexus central repository
@@ -16,10 +16,10 @@
 ```
 git checkout -b release-X.Y
 
-mvn versions:set -DnewVersion=X.Y.Z.RCx
+mvn versions:set -DnewVersion=X.Y.Z-rc-W
 mvn versions:commit
 
-git commit -m "Release X.Y.Z.RCx" -a
+git commit -m "Release X.Y.Z-rc-W" -a
 git push origin release-X.Y
 ```
 
@@ -36,10 +36,10 @@ git push origin next-release
 
 3. Prepare next release: Create PR from `next-release` branch to `master` branch
 
-4. Tag RC version (vX.Y.Z.RCx)
+4. Tag RC version (vX.Y.Z-rc-W)
 ```
 git push origin release-X.Y
-git tag vX.Y.Z.RCx
+git tag vX.Y.Z-rc-W
 git push origin --tags
 ```
 
@@ -62,3 +62,10 @@ git tag vX.Y.Z
 git push origin --tags
 ```
 11. CI will release final build to central repository
+
+## Version naming:
+Naming convention is inspired by the one used in [JUnit](https://mvnrepository.com/artifact/junit/junit)
+
+* Preview prior to a release candidate (optional): X.Y.Z-beta-W
+* Release candidate: X.Y.Z-rc-W
+* Release: X.Y.Z
