@@ -12,6 +12,17 @@
 
 ## Release steps
 
+0. Optionally, release a beta version.
+```
+git checkout -b release-X.Y.Z-beta
+
+mvn versions:set -DnewVersion=X.Y.Z-beta-Z
+mvn versions:commit
+
+git commit -m "Release X.Y.Z-beta-Z" -a
+git push origin release-X.Y.Z-beta
+```
+
 1. Create `release-X.Y` branch and push
 ```
 git checkout -b release-X.Y
