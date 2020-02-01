@@ -19,8 +19,13 @@ git checkout -b release-X.Y.Z-beta
 mvn versions:set -DnewVersion=X.Y.Z-beta-Z
 mvn versions:commit
 
+# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-beta-Z manually or use the command below:
+sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-beta-Z<\/dapr.sdk.version>/g' sdk-tests/pom.xml
+
 git commit -m "Release X.Y.Z-beta-Z" -a
 git push origin release-X.Y.Z-beta
+git tag vX.Y.Z-beta-Z
+git push origin --tags
 ```
 
 1. Create `release-X.Y` branch and push
@@ -29,6 +34,9 @@ git checkout -b release-X.Y
 
 mvn versions:set -DnewVersion=X.Y.Z-rc-W
 mvn versions:commit
+
+# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
+sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-rc-W<\/dapr.sdk.version>/g' sdk-tests/pom.xml
 
 git commit -m "Release X.Y.Z-rc-W" -a
 git push origin release-X.Y
@@ -41,6 +49,10 @@ git pull
 git checkout -b next-release
 mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT
 mvn versions:commit
+
+# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
+sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-SNAPSHOT<\/dapr.sdk.version>/g' sdk-tests/pom.xml
+
 git commit -m "Upgrade the version to X.Y.Z-SNAPSHOT" -a
 git push origin next-release
 ```
@@ -60,6 +72,8 @@ git push origin --tags
 8. Remove suffix by using mvn command
 ```
 mvn versions:set -DnewVersion=X.Y.Z
+# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
+sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z<\/dapr.sdk.version>/g' sdk-tests/pom.xml
 mvn versions:commit
 ```
 9. Push the change to `release-X.Y`
