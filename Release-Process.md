@@ -81,12 +81,26 @@ mvn versions:commit
 git commit -m "Release X.Y.Z" -a
 git push origin release-X.Y
 ```
-10. Create version tag and push it
+10. Update Javadocs website
 ```
+git rm -rf docs
+mvn clean install site-deploy
+git commit -m "Generate updated javadocs" -a
+git push origin release-X.Y
+git checkout master
+git pull
+git checkout -b update_javadocs
+git cherry-pick release-X.Y
+git push origin update_javadocs
+# Create PR into master and merge it.
+```
+11. Create version tag and push it
+```
+git checkout release-X.Y
 git tag vX.Y.Z
 git push origin --tags
 ```
-11. CI will release final build to central repository
+12. CI will release final build to central repository
 
 ## Version naming:
 Naming convention is inspired by the one used in [JUnit](https://mvnrepository.com/artifact/junit/junit)
