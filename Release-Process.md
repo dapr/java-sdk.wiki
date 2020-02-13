@@ -84,7 +84,8 @@ git push origin release-X.Y
 10. Update Javadocs website
 ```
 git rm -rf docs
-mvn clean install site-deploy
+mvn clean install
+mvn site-deploy
 git commit -m "Generate updated javadocs" -a
 git push origin release-X.Y
 git checkout master
