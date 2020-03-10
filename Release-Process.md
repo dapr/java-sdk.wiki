@@ -80,8 +80,9 @@ mvn versions:commit
 git commit -m "Release X.Y.Z" -a
 git push origin release-X.Y
 ```
-10. Update Javadocs website
+10. Update README.md and Javadocs website
 ```
+# Edit README.md documentation to point to new version X.Y.Z
 git rm -rf docs
 mvn clean install
 mvn site-deploy
