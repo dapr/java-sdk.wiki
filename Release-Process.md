@@ -40,9 +40,15 @@ sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-rc-W<
 
 git commit -m "Release X.Y.Z-rc-W" -a
 git push origin release-X.Y
+
+```
+2. Tag RC version (vX.Y.Z-rc-W)
+```
+git tag vX.Y.Z-rc-W
+git push origin --tags
 ```
 
-2. Prepare next release: Update version in master branch
+3. Prepare next release: Update version in master branch
 ```
 git checkout master
 git pull
@@ -57,14 +63,7 @@ git commit -m "Upgrade the version to X.Y.Z-SNAPSHOT" -a
 git push origin next-release
 ```
 
-3. Prepare next release: Create PR from `next-release` branch to `master` branch
-
-4. Tag RC version (vX.Y.Z-rc-W)
-```
-git push origin release-X.Y
-git tag vX.Y.Z-rc-W
-git push origin --tags
-```
+4. Prepare next release: Create PR from `next-release` branch to `master` branch
 
 5. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
 6. Test RC builds and fix the bugs
