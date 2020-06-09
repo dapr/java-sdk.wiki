@@ -86,7 +86,8 @@ git push origin release-X.Y
 git rm -rf docs
 mvn clean install
 mvn site-deploy
-git commit -m "Generate updated javadocs" -a
+git add docs
+git commit -m "Generate updated javadocs"
 git push origin release-X.Y
 git checkout master
 git pull
