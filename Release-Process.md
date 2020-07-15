@@ -48,13 +48,13 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 2. Tag RC version (vX.Y.Z-rc-W)
 ```
-git tag v${$DAPR_JAVA_SDK_VERSION}
+git tag v$DAPR_JAVA_SDK_VERSION
 git push origin --tags
 ```
 
 3. Prepare next release: Update version in master branch
 ```
-# Set the three environment variables below.
+# Set the two environment variables below.
 export DAPR_JAVA_SDK_NEXT_RELEASE="X.Y"
 export DAPR_JAVA_SDK_NEXT_PATCH_VERSION="0" #Incremented count like 0, 1, 2, 3, etc..
 
@@ -78,12 +78,12 @@ git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}"
 
-git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
 9. Push the change to `release-X.Y`
 ```
-git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git commit -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 10. Update README.md and Javadocs website
@@ -104,8 +104,8 @@ git push origin update_javadocs
 ```
 11. Create version tag and push it
 ```
-git checkout release-X.Y
-git tag vX.Y.Z
+git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
+git tag v${DAPR_JAVA_SDK_VERSION}
 git push origin --tags
 ```
 12. CI will release final build to central repository
@@ -116,3 +116,6 @@ Naming convention is inspired by the one used in [JUnit](https://mvnrepository.c
 * Preview prior to a release candidate (optional): X.Y.Z-beta-W
 * Release candidate: X.Y.Z-rc-W
 * Release: X.Y.Z
+* Release branch: release-X.Y
+* Next release: X.Y.Z-SNAPSHOT
+* RC and beta counts start with 1.
