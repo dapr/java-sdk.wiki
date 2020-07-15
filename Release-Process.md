@@ -75,7 +75,7 @@ git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 6. Test RC builds.
 7. In case of bugs, generate new RCs.
 8. Once the RC is good, remove "rc" suffix.
-
+```
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}"
 
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
