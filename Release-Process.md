@@ -89,17 +89,15 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 10. Update README.md and Javadocs website
 ```
 # Edit README.md documentation to point to new version X.Y.Z
-git rm -rf docs
-mvn clean install
-mvn site-deploy
+./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 git add docs
-git commit -m "Generate updated javadocs"
-git push origin release-X.Y
+git commit -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION"
+git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 git checkout master
 git pull
-git checkout -b update_javadocs
-git cherry-pick release-X.Y
-git push origin update_javadocs
+git checkout -b update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
+git cherry-pick $DAPR_JAVA_SDK_RELEASE_BRANCH
+git push origin update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 # Create PR into master and merge it.
 ```
 11. Create version tag and push it
