@@ -14,71 +14,77 @@
 
 0. Optionally, release a beta version.
 ```
-git checkout -b release-X.Y.Z-beta
+# Set the two environment variables below.
+export DAPR_JAVA_SDK_RELEASE="X.Y.Z-beta"
+export DAPR_JAVA_SDK_RC_COUNT="1" #Incremented count like 1, 2, 3, etc..
 
-mvn versions:set -DnewVersion=X.Y.Z-beta-Z
-mvn versions:commit
+export DAPR_JAVA_SDK_RELEASE_BRANCH="release-${DAPR_JAVA_SDK_RELEASE}"
+export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}-${DAPR_JAVA_SDK_RC_COUNT}"
 
-# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-beta-Z manually or use the command below:
-sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-beta-Z<\/dapr.sdk.version>/g' sdk-tests/pom.xml
+git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 
-git commit -m "Release X.Y.Z-beta-Z" -a
-git push origin release-X.Y.Z-beta
-git tag vX.Y.Z-beta-Z
+git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
+git tag v$DAPR_JAVA_SDK_VERSION
 git push origin --tags
 ```
 
 1. Create `release-X.Y` branch and push
 ```
-git checkout -b release-X.Y
+# Set the three environment variables below.
+export DAPR_JAVA_SDK_RELEASE="X.Y"
+export DAPR_JAVA_SDK_PATCH_VERSION="0" #Incremented count like 0, 1, 2, 3, etc..
+export DAPR_JAVA_SDK_RC_COUNT="1" #Incremented count like 1, 2, 3, etc..
 
-mvn versions:set -DnewVersion=X.Y.Z-rc-W
-mvn versions:commit
+export DAPR_JAVA_SDK_RELEASE_BRANCH="release-${DAPR_JAVA_SDK_RELEASE}"
+export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}-rc-${DAPR_JAVA_SDK_RC_COUNT}"
 
-# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
-sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-rc-W<\/dapr.sdk.version>/g' sdk-tests/pom.xml
-
-git commit -m "Release X.Y.Z-rc-W" -a
-git push origin release-X.Y
+git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
+git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 
 ```
 2. Tag RC version (vX.Y.Z-rc-W)
 ```
-git tag vX.Y.Z-rc-W
+git tag v${$DAPR_JAVA_SDK_VERSION}
 git push origin --tags
 ```
 
 3. Prepare next release: Update version in master branch
 ```
+# Set the three environment variables below.
+export DAPR_JAVA_SDK_NEXT_RELEASE="X.Y"
+export DAPR_JAVA_SDK_NEXT_PATCH_VERSION="0" #Incremented count like 0, 1, 2, 3, etc..
+
+export DAPR_JAVA_SDK_NEXT_VERSION="${DAPR_JAVA_SDK_NEXT_RELEASE}.${DAPR_JAVA_SDK_NEXT_PATCH_VERSION}-SNAPSHOT"
+
 git checkout master
 git pull
-git checkout -b next-release
-mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT
-mvn versions:commit
+git checkout -b next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
+./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
 
-# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
-sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z-SNAPSHOT<\/dapr.sdk.version>/g' sdk-tests/pom.xml
-
-git commit -m "Upgrade the version to X.Y.Z-SNAPSHOT" -a
-git push origin next-release
+git commit -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
+git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 ```
 
-4. Prepare next release: Create PR from `next-release` branch to `master` branch
+4. Prepare next release: Create PR from `next-release-*` branch to `master` branch
 
 5. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
-6. Test RC builds and fix the bugs
-7. Repeat from step 4 to step 6 until all bugs are fixed.
-8. Remove suffix by using mvn command
-```
-mvn versions:set -DnewVersion=X.Y.Z
-# Change dapr.sdk.version in sdk-tests/pom.xml to point to X.Y.Z-rc-W manually or use the command below:
-sed -i 's/<dapr.sdk.version>.*<\/dapr.sdk.version>/<dapr.sdk.version>X.Y.Z<\/dapr.sdk.version>/g' sdk-tests/pom.xml
-mvn versions:commit
+6. Test RC builds.
+7. In case of bugs, generate new RCs.
+8. Once the RC is good, remove "rc" suffix.
+
+export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}"
+
+git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
 9. Push the change to `release-X.Y`
 ```
-git commit -m "Release X.Y.Z" -a
-git push origin release-X.Y
+git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 10. Update README.md and Javadocs website
 ```
