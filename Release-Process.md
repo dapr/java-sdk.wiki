@@ -88,7 +88,6 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 10. Update README.md and Javadocs website
 ```
-# Edit README.md documentation to point to new version X.Y.Z
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 git add docs
 git commit -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION"
