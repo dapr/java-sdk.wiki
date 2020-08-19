@@ -31,7 +31,7 @@ git push origin --tags
 ```
 1. Update the build.yaml with the latest dapr runtime commit.
 
-1. Create `release-X.Y` branch and push
+2. Create `release-X.Y` branch and push
 ```
 # Set the three environment variables below.
 export DAPR_JAVA_SDK_RELEASE="X.Y"
@@ -47,13 +47,13 @@ git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 
 ```
-2. Tag RC version (vX.Y.Z-rc-W)
+3. Tag RC version (vX.Y.Z-rc-W)
 ```
 git tag v$DAPR_JAVA_SDK_VERSION
 git push origin --tags
 ```
 
-3. Prepare next release: Update version in master branch
+4. Prepare next release: Update version in master branch
 ```
 # Set the two environment variables below.
 export DAPR_JAVA_SDK_NEXT_RELEASE="X.Y"
@@ -70,24 +70,24 @@ git commit -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
 git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 ```
 
-4. Prepare next release: Create PR from `next-release-*` branch to `master` branch
+5. Prepare next release: Create PR from `next-release-*` branch to `master` branch
 
-5. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
-6. Test RC builds.
-7. In case of bugs, generate new RCs.
-8. Once the RC is good, remove "rc" suffix.
+6. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
+7. Test RC builds.
+8. In case of bugs, generate new RCs.
+9. Once the RC is good, remove "rc" suffix.
 ```
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}"
 
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
-9. Push the change to `release-X.Y`
+10. Push the change to `release-X.Y`
 ```
 git commit -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
-10. Update README.md and Javadocs website
+11. Update README.md and Javadocs website
 ```
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 git add .
@@ -100,13 +100,13 @@ git cherry-pick $DAPR_JAVA_SDK_RELEASE_BRANCH
 git push origin update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 # Create PR into master and merge it.
 ```
-11. Create version tag and push it
+12. Create version tag and push it
 ```
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 git tag v${DAPR_JAVA_SDK_VERSION}
 git push origin --tags
 ```
-12. CI will release final build to central repository
+13. CI will release final build to central repository
 
 ## Version naming:
 Naming convention is inspired by the one used in [JUnit](https://mvnrepository.com/artifact/junit/junit)
