@@ -50,7 +50,7 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 3. Tag RC version (vX.Y.Z-rc-W)
 ```
 git tag v$DAPR_JAVA_SDK_VERSION
-git push origin --tags
+git push origin v$DAPR_JAVA_SDK_VERSION
 ```
 
 4. Prepare next release: Update version in master branch
@@ -105,7 +105,7 @@ git push origin update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 git tag v${DAPR_JAVA_SDK_VERSION}
-git push origin --tags
+git push origin v${DAPR_JAVA_SDK_VERSION}
 ```
 13. CI will release final build to central repository
 
