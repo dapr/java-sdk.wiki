@@ -28,7 +28,7 @@ export GPG_TTY=$(tty)
 mvn -V -B -Dgpg.skip=false -s settings.xml deploy
 ```
 
-# Rotate GPG private key (expiry: 10/15/2021)
+# Rotate GPG private key (expiry: 04/15/2021)
 
 * Generate GPG Cert
 ```
