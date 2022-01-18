@@ -24,7 +24,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}-${DAPR_JAVA_SDK_RC_COUNT}
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 
-git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 git tag v$DAPR_JAVA_SDK_VERSION
 git push origin --tags
@@ -43,7 +43,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VER
 
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
-git commit -m "Release $DAPR_JAVA_SDK_VERSION" -a
+git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 
 ```
@@ -66,7 +66,7 @@ git pull
 git checkout -b next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
 
-git commit -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
+git commit -s -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
 git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 ```
 
@@ -84,7 +84,7 @@ git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 10. Push the change to `release-X.Y`
 ```
-git commit -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
+git commit -s -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 11. Update README.md and Javadocs website
@@ -92,7 +92,7 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 # MAKE SURE YOUR WORKING DIR IS CLEAN
 git add .
-git commit -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION"
+git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION"
 git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 git checkout master
 git pull
