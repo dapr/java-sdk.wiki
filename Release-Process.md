@@ -91,31 +91,36 @@ git fetch upstream
 git reset --hard upstream/$DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
-10. Push the change to `release-X.Y`
+10. Push the change to `release-X.Y` and release.
 ```
 git commit -s -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
 git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
+
 11. Update README.md and Javadocs website
 ```
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 # MAKE SURE YOUR WORKING DIR IS CLEAN
 git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION" -a
 git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
-git fetch upstream
+```
+
+12. Release
+```
+git tag v${DAPR_JAVA_SDK_VERSION}
+git push upstream v${DAPR_JAVA_SDK_VERSION}
+```
+
+13. Update the live Javadocs website:
+```
 git checkout -b update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 git reset --hard upstream/master
 git cherry-pick $DAPR_JAVA_SDK_RELEASE_BRANCH
 git push origin update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 # Create PR into master and merge it.
 ```
-12. Create version tag and push it
-```
-git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
-git tag v${DAPR_JAVA_SDK_VERSION}
-git push origin v${DAPR_JAVA_SDK_VERSION}
-```
-13. CI will release final build to central repository
+
+14. CI will release final build to central repository. Verify.
 
 ## Version naming:
 Naming convention is inspired by the one used in [JUnit](https://mvnrepository.com/artifact/junit/junit)
