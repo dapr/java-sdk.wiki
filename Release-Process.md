@@ -126,3 +126,5 @@ Naming convention is inspired by the one used in [JUnit](https://mvnrepository.c
 * Release branch: release-X.Y
 * Next release: X.Y.Z-SNAPSHOT
 * RC and beta counts start with 1.
+
+> Because the SDK version is in the pom.xml file, we DO NOT merge release back into master branch.
