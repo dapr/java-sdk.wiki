@@ -22,12 +22,14 @@ export DAPR_JAVA_SDK_RELEASE_BRANCH="release-${DAPR_JAVA_SDK_RELEASE}"
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}-${DAPR_JAVA_SDK_RC_COUNT}"
 
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+git fetch upstream
+git reset --hard upstream/master
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 
 git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
-git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
+git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 git tag v$DAPR_JAVA_SDK_VERSION
-git push origin --tags
+git push upstream --tags
 ```
 1. Update the `build.yaml` and `validate.yaml` with the latest dapr runtime and CLI RCs.
 
@@ -42,15 +44,17 @@ export DAPR_JAVA_SDK_RELEASE_BRANCH="release-${DAPR_JAVA_SDK_RELEASE}"
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}-rc-${DAPR_JAVA_SDK_RC_COUNT}"
 
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
+git fetch upstream
+git reset --hard upstream/master
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
-git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
+git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 
 ```
 3. Tag RC version (vX.Y.Z-rc-W)
 ```
 git tag v$DAPR_JAVA_SDK_VERSION
-git push origin v$DAPR_JAVA_SDK_VERSION
+git push upstream v$DAPR_JAVA_SDK_VERSION
 ```
 
 4. Prepare next release: Update version in master branch. Where `N` is `Y+1`.
@@ -61,9 +65,9 @@ export DAPR_JAVA_SDK_NEXT_PATCH_VERSION="0" #Incremented count like 0, 1, 2, 3, 
 
 export DAPR_JAVA_SDK_NEXT_VERSION="${DAPR_JAVA_SDK_NEXT_RELEASE}.${DAPR_JAVA_SDK_NEXT_PATCH_VERSION}-SNAPSHOT"
 
-git checkout master
-git pull
 git checkout -b next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
+git fetch upstream
+git reset --hard upstream/master
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
 
 git commit -s -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
@@ -74,29 +78,33 @@ git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 
 6. [GitHub Actions](https://github.com/dapr/java-sdk/actions?query=workflow%3ABuild) will build and publish RC pkgs to [Nexus OSS repository](https://oss.sonatype.org/)
 7. Test RC builds.
-8. In case of bugs, generate new RCs.
-9. Once the RC is good, remove "rc" suffix.
+8. In case of bugs, generate new RCs repeating steps 2 and 3.
+
+>**Once the RC is good and we are OK to release, proceed.**
+
+9. Remove RC suffix:
 ```
 export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VERSION}"
 
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
+git fetch upstream
+git reset --hard upstream/$DAPR_JAVA_SDK_RELEASE_BRANCH
 ./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
 10. Push the change to `release-X.Y`
 ```
 git commit -s -m "Upgrade version to $DAPR_JAVA_SDK_VERSION" -a
-git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
+git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 11. Update README.md and Javadocs website
 ```
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 # MAKE SURE YOUR WORKING DIR IS CLEAN
-git add .
-git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION"
-git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
-git checkout master
-git pull
+git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION" -a
+git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
+git fetch upstream
 git checkout -b update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
+git reset --hard upstream/master
 git cherry-pick $DAPR_JAVA_SDK_RELEASE_BRANCH
 git push origin update_javadocs_$DAPR_JAVA_SDK_RELEASE_BRANCH
 # Create PR into master and merge it.
