@@ -29,7 +29,7 @@ git push origin $DAPR_JAVA_SDK_RELEASE_BRANCH
 git tag v$DAPR_JAVA_SDK_VERSION
 git push origin --tags
 ```
-1. Update the build.yaml with the latest dapr runtime commit.
+1. Update the `build.yaml` and `validate.yaml` with the latest dapr runtime and CLI RCs.
 
 2. Create `release-X.Y` branch and push
 ```
