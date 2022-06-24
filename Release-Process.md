@@ -53,10 +53,10 @@ git tag v$DAPR_JAVA_SDK_VERSION
 git push origin v$DAPR_JAVA_SDK_VERSION
 ```
 
-4. Prepare next release: Update version in master branch
+4. Prepare next release: Update version in master branch. Where `N` is `Y+1`.
 ```
 # Set the two environment variables below.
-export DAPR_JAVA_SDK_NEXT_RELEASE="X.Y"
+export DAPR_JAVA_SDK_NEXT_RELEASE="X.N"
 export DAPR_JAVA_SDK_NEXT_PATCH_VERSION="0" #Incremented count like 0, 1, 2, 3, etc..
 
 export DAPR_JAVA_SDK_NEXT_VERSION="${DAPR_JAVA_SDK_NEXT_RELEASE}.${DAPR_JAVA_SDK_NEXT_PATCH_VERSION}-SNAPSHOT"
