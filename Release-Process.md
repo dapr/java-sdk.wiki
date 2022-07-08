@@ -101,6 +101,7 @@ git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
 ./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 # MAKE SURE YOUR WORKING DIR IS CLEAN
+git add -A
 git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION" -a
 git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 ```
