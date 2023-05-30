@@ -1,11 +1,11 @@
 # Access nexus repository
 
 * url: https://oss.sonatype.org/
-* user/pass: Find the secret in dapr keyvault (java-sdk-ossrh-repo)
+* user/pass: Find the secret in Dapr's 1Password (java-sdk-ossrh-repo)
 
 # Manual deployment using maven
 
-* Download GPG private key from dapr keyvault (`java-sdk-mvn-gpg-private-key` secret in keyvault)
+* Download GPG private key from Dapr's 1Password (`java-sdk-mvn-gpg-private-key` secret in 1Password)
 * Base64-decode secret to private key
 ```
 # for linux user
@@ -17,10 +17,10 @@ $ gpg --batch --import gpg-private.key
 ```
 * Set the secret environment variables
 ```
-export OSSRH_USER_TOKEN=user_token # See `java-sdk-ossrh-user-token` secret in keyvault
-export OSSRH_PWD_TOKEN=user_pass # See `java-sdk-ossrh-user-token` secret in keyvault
-export GPG_KEY=gpg_key # See `java-sdk-mvn-gpg-private-key-pass` secret in keyvault
-export GPG_PWD=gpg_pwd # See `java-sdk-mvn-gpg-private-key-pass` secret in keyvault
+export OSSRH_USER_TOKEN=user_token # See `java-sdk-ossrh-user-token` secret in 1Password
+export OSSRH_PWD_TOKEN=user_pass # See `java-sdk-ossrh-user-token` secret in 1Password
+export GPG_KEY=gpg_key # See `java-sdk-mvn-gpg-private-key-pass` secret in 1Password
+export GPG_PWD=gpg_pwd # See `java-sdk-mvn-gpg-private-key-pass` secret in 1Password
 ```
 * Deploy by maven
 ```
@@ -28,12 +28,12 @@ export GPG_TTY=$(tty)
 mvn -V -B -Dgpg.skip=false -s settings.xml deploy
 ```
 
-# Rotate GPG private key (expiry: 04/15/2021)
+# Rotate GPG private key
 
 * Generate GPG Cert
 ```
 $ export GPG_TTY=$(tty)
-# when gpg asks password of cert, use `java-sdk-mvn-gpg-private-key-pass` secret in keyvault. if you want to use the different password, please update `java-sdk-mvn-gpg-private-key-pass` secret in keyvault.
+# when gpg asks password of cert, use `java-sdk-mvn-gpg-private-key-pass` secret in 1Password. if you want to use the different password, please update `java-sdk-mvn-gpg-private-key-pass` secret in 1Password.
 
 $ gpg --generate-key
 
@@ -46,9 +46,9 @@ Note: Use "gpg --full-generate-key" for a full featured key generation dialog.
 GnuPG needs to construct a user ID to identify your key.
 
 Real name: dapr.io
-Email address: daprweb@microsoft.com
+Email address: dapr@dapr.io
 You selected this USER-ID:          
-    "dapr.io <daprweb@microsoft.com>"
+    "dapr.io <dapr@dapr.io>"
 
 Change (N)ame, (E)mail, or (O)kay/(Q)uit? O
 We need to generate a lot of random bytes. It is a good idea to perform
@@ -66,7 +66,7 @@ public and secret key created and signed.
 
 pub   rsa2048 2020-01-17 [SC] [expires: 2022-01-16]
       2C250DF7621BD1A2D6B06E27B32573E3D5C334D9
-uid                      dapr.io <daprweb@microsoft.com>
+uid                      dapr.io <dapr@dapr.io>
 sub   rsa2048 2020-01-17 [E] [expires: 2022-01-16]
 ```
 
@@ -80,8 +80,10 @@ $ gpg -a --export-secret-key KEYID > private-key.gpg
 ```
 base64 private-key.gpg
 ```
-
-* Update `GPG_PRIVATE_KEY` variable in [GitHub Settings->secrets](https://github.com/dapr/java-sdk/settings/secrets)
+* Update variables in [GitHub Settings->secrets](https://github.com/dapr/java-sdk/settings/secrets)
+  * `GPG_PRIVATE_KEY` with the Base64 value of the private key
+  * `GPG_KEY` with the new Key Id (`2C250DF7621BD1A2D6B06E27B32573E3D5C334D9` in this example)
+  * `GPG_PASS` with the password used to generate the new key
 
 * Update `java-sdk-mvm-gpg-private-key` secret in keyvault
 
