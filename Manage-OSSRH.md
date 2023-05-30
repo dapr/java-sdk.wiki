@@ -80,6 +80,14 @@ $ gpg -a --export-secret-key KEYID > private-key.gpg
 ```
 base64 private-key.gpg
 ```
+* Export public key
+```
+# e.g. KEYID is 2C250DF7621BD1A2D6B06E27B32573E3D5C334D9 in the example
+gpg -a --export KEYID > public-key.gpg
+```
+
+* Upload **public key only** to https://keys.openpgp.org/upload/ - it will require to verify an e-mail sent to dapr@dapr.io
+
 * Update variables in [GitHub Settings->secrets](https://github.com/dapr/java-sdk/settings/secrets)
   * `GPG_PRIVATE_KEY` with the Base64 value of the private key
   * `GPG_KEY` with the new Key Id (`2C250DF7621BD1A2D6B06E27B32573E3D5C334D9` in this example)
