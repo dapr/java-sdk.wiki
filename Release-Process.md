@@ -24,7 +24,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}-${DAPR_JAVA_SDK_RC_COUNT}
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
 git fetch upstream
 git reset --hard upstream/master
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
+./scripts/update_sdk_version.sh
 
 git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
 git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
