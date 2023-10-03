@@ -46,7 +46,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VER
 git checkout -b $DAPR_JAVA_SDK_RELEASE_BRANCH
 git fetch upstream
 git reset --hard upstream/master
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
+./scripts/update_sdk_version.sh
 git commit -s -m "Release $DAPR_JAVA_SDK_VERSION" -a
 git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 
@@ -68,7 +68,7 @@ export DAPR_JAVA_SDK_NEXT_VERSION="${DAPR_JAVA_SDK_NEXT_RELEASE}.${DAPR_JAVA_SDK
 git checkout -b next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 git fetch upstream
 git reset --hard upstream/master
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
+./scripts/update_sdk_version.sh
 
 git commit -s -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
 git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
@@ -89,7 +89,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VER
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 git fetch upstream
 git reset --hard upstream/$DAPR_JAVA_SDK_RELEASE_BRANCH
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
+./scripts/update_sdk_version.sh
 ```
 10. Push the change to `release-X.Y` and release.
 ```
