@@ -68,7 +68,7 @@ export DAPR_JAVA_SDK_NEXT_VERSION="${DAPR_JAVA_SDK_NEXT_RELEASE}.${DAPR_JAVA_SDK
 git checkout -b next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
 git fetch upstream
 git reset --hard upstream/master
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
+.github/scripts/update_sdk_version.sh $DAPR_JAVA_SDK_NEXT_VERSION
 
 git commit -s -m "Upgrade the version to ${DAPR_JAVA_SDK_NEXT_VERSION}" -a
 git push origin next-release-${DAPR_JAVA_SDK_NEXT_VERSION}
@@ -89,7 +89,7 @@ export DAPR_JAVA_SDK_VERSION="${DAPR_JAVA_SDK_RELEASE}.${DAPR_JAVA_SDK_PATCH_VER
 git checkout $DAPR_JAVA_SDK_RELEASE_BRANCH
 git fetch upstream
 git reset --hard upstream/$DAPR_JAVA_SDK_RELEASE_BRANCH
-./scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
+.github/scripts/update_sdk_version.sh $DAPR_JAVA_SDK_VERSION
 ```
 10. Push the change to `release-X.Y` and release.
 ```
@@ -99,7 +99,7 @@ git push upstream $DAPR_JAVA_SDK_RELEASE_BRANCH
 
 11. Update README.md and Javadocs website
 ```
-./scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
+.github/scripts/update_docs.sh $DAPR_JAVA_SDK_VERSION
 # MAKE SURE YOUR WORKING DIR IS CLEAN
 git add -A
 git commit -s -m "Generate updated javadocs for $DAPR_JAVA_SDK_VERSION" -a
