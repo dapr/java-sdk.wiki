@@ -113,6 +113,10 @@ For a hypothetical release of version `1.20.0`:
 
 ***
 
+**Everything below is left for historical purposes and is manual and outdated. The above process is latest and automated.**
+
+
+
 
 ## Release by GitHub Actions
 
